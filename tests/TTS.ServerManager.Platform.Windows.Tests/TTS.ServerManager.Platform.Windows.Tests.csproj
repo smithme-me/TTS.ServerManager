@@ -3,7 +3,14 @@
   <PropertyGroup>
     <!-- Built everywhere, so a change that breaks it fails on every OS; dotnet test runs it on Windows only. -->
     <IsTestingPlatformApplication Condition="!$([MSBuild]::IsOSPlatform('Windows'))">false</IsTestingPlatformApplication>
+    <!-- Without this, dotnet test takes it for a VSTest project and runs no tests at all. -->
+    <IsTestProject Condition="!$([MSBuild]::IsOSPlatform('Windows'))">false</IsTestProject>
   </PropertyGroup>
+
+  <!-- The code still follows the rules for tests, which build/CodeRules.props gives only to a test project. -->
+  <ItemGroup Condition="'$(IsTestProject)' != 'true'">
+    <GlobalAnalyzerConfigFiles Include="..\..\build\rules\CodeRules.Tests.globalconfig" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.2" />
