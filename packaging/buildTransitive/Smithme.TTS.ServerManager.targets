@@ -1,0 +1,21 @@
+<Project>
+  <!--
+    The programs get their own folder: beside another Avalonia app, their native libraries would replace its own.
+    A library gets no copy, because the program that uses it has one.
+  -->
+  <PropertyGroup Condition="'$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe'">
+    <TtsServerManagerRuntime Condition="'$(TtsServerManagerRuntime)' == ''">$(RuntimeIdentifier)</TtsServerManagerRuntime>
+    <TtsServerManagerRuntime Condition="'$(TtsServerManagerRuntime)' == ''">$(NETCoreSdkPortableRuntimeIdentifier)</TtsServerManagerRuntime>
+    <_TtsServerManagerFolder>$(MSBuildThisFileDirectory)../tools/$(TtsServerManagerRuntime)/</_TtsServerManagerFolder>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_TtsServerManagerFolder)' != ''">
+    <None Include="$(_TtsServerManagerFolder)**" Link="TTS.ServerManager/%(RecursiveDir)%(Filename)%(Extension)" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <Target Name="CheckTtsServerManagerRuntime" BeforeTargets="PrepareForBuild"
+          Condition="'$(_TtsServerManagerFolder)' != '' and !Exists('$(_TtsServerManagerFolder)')">
+    <Error Text="Smithme.TTS.ServerManager has no programs for '$(TtsServerManagerRuntime)', only for win-x64, linux-x64 and osx-arm64." />
+  </Target>
+</Project>

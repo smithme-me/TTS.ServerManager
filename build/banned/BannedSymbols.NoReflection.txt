@@ -1,0 +1,135 @@
+// For a library with logic only (CodeRulesBannedSets). The Reflection set bans the dynamic calls; this set bans the reads
+// of metadata too: work through the types and the source-generated JSON metadata, so that a wrong type fails the build, not a run. RS0030 fails the build on each
+// API here, also in generated code. So 3 overloads stay allowed, because each JsonSerializerContext uses them:
+// Type.GetProperty(String, BindingFlags, Binder, Type, Type[], ParameterModifier[]),
+// Type.GetConstructor(BindingFlags, Binder, Type[], ParameterModifier[]) and Type.GetField(String, BindingFlags). The
+// Functions worker's generated executor uses Type.GetType(String), which stays allowed too.
+// Not the whole System.Reflection namespace: Type.Name is MemberInfo.Name, and AssemblyInfo.cs uses its attributes.
+// Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+T:System.Reflection.Assembly;Use the type itself, or the source-generated JSON metadata
+T:System.Reflection.CustomAttributeExtensions;Use the type itself, not its attributes
+T:System.Reflection.CustomAttributeData;Use the type itself, not its attributes
+N:System.Reflection.Emit;Use the type itself, or the source-generated JSON metadata
+M:System.Reflection.MemberInfo.GetCustomAttributes(System.Boolean);Use the type itself, not its attributes
+M:System.Reflection.MemberInfo.GetCustomAttributes(System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Reflection.MemberInfo.IsDefined(System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Reflection.MemberInfo.GetCustomAttributesData;Use the type itself, not its attributes
+P:System.Reflection.MemberInfo.CustomAttributes;Use the type itself, not its attributes
+M:System.Reflection.ICustomAttributeProvider.GetCustomAttributes(System.Boolean);Use the type itself, not its attributes
+M:System.Reflection.ICustomAttributeProvider.GetCustomAttributes(System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Reflection.ICustomAttributeProvider.IsDefined(System.Type,System.Boolean);Use the type itself, not its attributes
+P:System.Text.Json.Serialization.Metadata.JsonPropertyInfo.AttributeProvider;Use the type itself, not its attributes
+M:System.Type.FindInterfaces(System.Reflection.TypeFilter,System.Object);Use the type itself, or the source-generated JSON metadata
+M:System.Type.FindMembers(System.Reflection.MemberTypes,System.Reflection.BindingFlags,System.Reflection.MemberFilter,System.Object);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetConstructor(System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetConstructor(System.Reflection.BindingFlags,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetConstructor(System.Reflection.BindingFlags,System.Reflection.Binder,System.Reflection.CallingConventions,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetConstructors;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetConstructors(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetDefaultMembers;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetElementType;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetEvent(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetEvent(System.String,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetEvents;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetEvents(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetField(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetFields;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetFields(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetFunctionPointerCallingConventions;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetFunctionPointerParameterTypes;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetFunctionPointerReturnType;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetGenericArguments;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetGenericParameterConstraints;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetGenericTypeDefinition;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetInterface(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetInterface(System.String,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetInterfaceMap(System.Type);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetInterfaces;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMember(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMember(System.String,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMember(System.String,System.Reflection.MemberTypes,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMembers;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMembers(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMemberWithSameMetadataDefinitionAs(System.Reflection.MemberInfo);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Int32,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Int32,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Reflection.CallingConventions,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Reflection.Binder,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethod(System.String,System.Int32,System.Reflection.BindingFlags,System.Reflection.Binder,System.Reflection.CallingConventions,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethods;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetMethods(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetNestedType(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetNestedType(System.String,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetNestedTypes;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetNestedTypes(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetNullableUnderlyingType;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetOptionalCustomModifiers;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperties;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperties(System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String,System.Reflection.BindingFlags);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String,System.Type);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String,System.Type,System.Type[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetProperty(System.String,System.Type,System.Type[],System.Reflection.ParameterModifier[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetRequiredCustomModifiers;Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetType(System.String,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetType(System.String,System.Boolean,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetType(System.String,System.Func{System.Reflection.AssemblyName,System.Reflection.Assembly},System.Func{System.Reflection.Assembly,System.String,System.Boolean,System.Type});Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetType(System.String,System.Func{System.Reflection.AssemblyName,System.Reflection.Assembly},System.Func{System.Reflection.Assembly,System.String,System.Boolean,System.Type},System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetType(System.String,System.Func{System.Reflection.AssemblyName,System.Reflection.Assembly},System.Func{System.Reflection.Assembly,System.String,System.Boolean,System.Type},System.Boolean,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeArray(System.Object[]);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromCLSID(System.Guid);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromCLSID(System.Guid,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromCLSID(System.Guid,System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromCLSID(System.Guid,System.String,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromProgID(System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromProgID(System.String,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromProgID(System.String,System.String);Use the type itself, or the source-generated JSON metadata
+M:System.Type.GetTypeFromProgID(System.String,System.String,System.Boolean);Use the type itself, or the source-generated JSON metadata
+M:System.Type.MakeArrayType;Use the type itself, or the source-generated JSON metadata
+M:System.Type.MakeArrayType(System.Int32);Use the type itself, or the source-generated JSON metadata
+M:System.Type.MakeGenericType(System.Type[]);Use the type itself, or the source-generated JSON metadata
+P:System.Type.Assembly;Use the type itself, or the source-generated JSON metadata
+P:System.Type.Module;Use the type itself, or the source-generated JSON metadata
+P:System.Type.DeclaringMethod;Use the type itself, or the source-generated JSON metadata
+P:System.Type.TypeInitializer;Use the type itself, or the source-generated JSON metadata
+M:System.Attribute.GetCustomAttribute(System.Reflection.MemberInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.ParameterInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.Module,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.Assembly,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.MemberInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.ParameterInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.Module,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttribute(System.Reflection.Assembly,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.MemberInfo);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.ParameterInfo);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Module);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Assembly);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.MemberInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.MemberInfo,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.ParameterInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.ParameterInfo,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Module,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Module,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Assembly,System.Type);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Assembly,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.MemberInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.ParameterInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Module,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.GetCustomAttributes(System.Reflection.Assembly,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.MemberInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.ParameterInfo,System.Type);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.Module,System.Type);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.Assembly,System.Type);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.MemberInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.ParameterInfo,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.Module,System.Type,System.Boolean);Use the type itself, not its attributes
+M:System.Attribute.IsDefined(System.Reflection.Assembly,System.Type,System.Boolean);Use the type itself, not its attributes

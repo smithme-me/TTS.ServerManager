@@ -1,0 +1,63 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,json,xml,axaml,slnx,svg}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+# The severities of the rules are in build/rules/. Lower a rule here, with a "#" reason on its line.
+
+[*.cs]
+# InspectCode (build/Inspect-Code.ps1): ReSharper rules that repeat a build rule in another way
+resharper_inconsistent_naming_highlighting = none                  # IDE1006 checks names; ReSharper wants OpenAi, not OpenAI
+resharper_suggest_var_or_type_built_in_types_highlighting = none   # IDE0007/IDE0008 check var; ReSharper also wants var after a factory call
+resharper_suggest_var_or_type_simple_types_highlighting = none     # as above
+resharper_suggest_var_or_type_elsewhere_highlighting = none        # as above
+resharper_unused_parameter_in_partial_method_highlighting = none   # the MVVM source generator sets the parameters of OnXChanged
+
+[src/TTS.ServerManager.App/Themes/*.axaml]
+resharper_xaml_static_resource_not_resolved_highlighting = none  # {x:Type ...} is the Fluent theme's ControlTheme, which ReSharper cannot see
+
+[src/TTS.ServerManager.App/Views/**.axaml]
+resharper_xaml_index_out_of_grid_definition_highlighting = none  # a table row gets its columns from the header (TableColumns)
+
+[src/TTS.ServerManager.App/Views/ConfirmWindow.axaml.cs]
+resharper_unused_member_global_highlighting = none  # the XAML loader and previewer need a constructor with no parameters
+
+[src/TTS.ServerManager.App/*Converter.cs]
+resharper_return_type_can_be_not_nullable_highlighting = none  # the return type is that of IValueConverter
+
+[src/TTS.ServerManager.App/Program.cs]
+resharper_member_can_be_private_global_highlighting = none  # the Avalonia previewer calls the public BuildAvaloniaApp
+
+[src/TTS.ServerManager.Platform.{Windows,Mac,Linux}/**.cs]
+dotnet_diagnostic.S6640.severity = none        # unsafe code: the OS interop needs it
+
+[src/TTS.ServerManager.Platform.{Windows,Mac,Linux}/PlatformProvider.cs]
+dotnet_diagnostic.IDE0130.severity = none      # each OS project defines TTS.ServerManager.Platform.PlatformProvider, so startup has no OS check
+resharper_check_namespace_highlighting = none  # as IDE0130
+resharper_unused_type_global_highlighting = none    # a build references one OS project, so the other two look unused
+resharper_unused_member_global_highlighting = none  # as above
+
+[tests/**.cs]
+resharper_access_to_disposed_closure_highlighting = none  # a test waits for its tasks before its using block ends
+
+[tests/Shared/**.cs]
+dotnet_diagnostic.IDE0130.severity = none      # linked into more than one test project, so no folder gives one namespace
+resharper_check_namespace_highlighting = none  # as IDE0130
+resharper_unused_type_global_highlighting = none                   # InspectCode checks a linked file in one project only, so it reports members that another project uses
+resharper_unused_member_global_highlighting = none                 # as above
+resharper_member_can_be_private_global_highlighting = none         # as above
+resharper_collection_never_queried_global_highlighting = none      # as above
+resharper_unused_auto_property_accessor_global_highlighting = none    # as above
+resharper_auto_property_can_be_made_get_only_global_highlighting = none   # as above
+resharper_class_never_instantiated_global_highlighting = none      # as above

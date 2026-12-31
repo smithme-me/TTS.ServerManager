@@ -1,0 +1,7 @@
+is_global = true
+global_level = 101
+
+# Test projects only (IsTestProject); the level makes these values win over CodeRules.globalconfig.
+dotnet_diagnostic.CA1707.severity = none           # test names use underscores for readability
+dotnet_diagnostic.CA1515.severity = none           # xUnit finds public test classes
+dotnet_naming_rule.async_methods.severity = none   # test names describe the behaviour, so they have no Async

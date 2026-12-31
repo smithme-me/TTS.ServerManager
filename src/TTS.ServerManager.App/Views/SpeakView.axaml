@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+             xmlns:views="using:TTS.ServerManager.App.Views"
+             x:Class="TTS.ServerManager.App.Views.SpeakView"
+             x:DataType="vm:ServersViewModel">
+    <Border Classes="listField">
+        <DockPanel>
+            <!-- The start needs the commands of the list; the rest is about the one server. -->
+            <StackPanel DockPanel.Dock="Top" Margin="20,16,20,0" Spacing="8" IsVisible="{Binding Speak.IsStopped, FallbackValue=False}">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Name="SpeakStartButton" Classes="primary" Content="Start the server" Command="{Binding StartCommand}"
+                            IsVisible="{Binding !Speak.IsRemote, FallbackValue=False}" />
+                    <Button Name="CheckButton" Content="Check again" Command="{Binding LoadCommand}"
+                            IsVisible="{Binding Speak.IsRemote, FallbackValue=False}" />
+                    <TextBlock Classes="subtle" Text="{Binding Speak.Server.State, FallbackValue=''}" VerticalAlignment="Center" />
+                    <ProgressBar IsIndeterminate="True" MinWidth="80" Width="80" IsVisible="{Binding Speak.Server.IsWorking, FallbackValue=False}" />
+                </StackPanel>
+                <SelectableTextBlock Classes="error" Text="{Binding Error}"
+                                     IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" DataContext="{Binding Speak}" Margin="20,12,20,16" Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Name="SpeakButton" Classes="primary" Content="Create" Command="{Binding SpeakCommand}" />
+                    <Button Name="CancelSpeakButton" Content="Cancel" Command="{Binding SpeakCancelCommand}" IsVisible="{Binding SpeakCommand.IsRunning}" />
+                    <Button Name="ClearClipsButton" Content="Clear all" Command="{Binding ClearCommand}" IsVisible="{Binding !!Clips.Count}" />
+                    <ProgressBar IsIndeterminate="True" MinWidth="80" Width="80" IsVisible="{Binding SpeakCommand.IsRunning}" />
+                </StackPanel>
+                <SelectableTextBlock Name="SpeakErrorText" Classes="error" Text="{Binding Error}"
+                                     IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <ScrollViewer MaxHeight="132">
+                    <ItemsControl Name="Clips" ItemsSource="{Binding Clips}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ClipViewModel">
+                                <Grid ColumnDefinitions="Auto,Auto,3*,2*,Auto,Auto" ColumnSpacing="6" Margin="0,2">
+                                    <Button Grid.Column="0" Classes="toolbar" Command="{Binding PlayCommand}" ToolTip.Tip="Play">
+                                        <PathIcon Data="{StaticResource PlayIcon}" />
+                                    </Button>
+                                    <Button Grid.Column="1" Classes="toolbar" Command="{Binding StopCommand}" ToolTip.Tip="Stop">
+                                        <PathIcon Data="{StaticResource StopIcon}" />
+                                    </Button>
+                                    <TextBlock Grid.Column="2" Text="{Binding Text}" TextTrimming="CharacterEllipsis" MaxLines="1" VerticalAlignment="Center"
+                                               ToolTip.Tip="{Binding Text}" />
+                                    <TextBlock Grid.Column="3" Classes="subtle" Text="{Binding Voice}" TextTrimming="CharacterEllipsis" MaxLines="1"
+                                               VerticalAlignment="Center" ToolTip.Tip="{Binding Voice}" />
+                                    <Button Grid.Column="4" Classes="toolbar" Command="{Binding SaveCommand}" ToolTip.Tip="Save as a WAV file">
+                                        <PathIcon Data="{StaticResource SaveIcon}" />
+                                    </Button>
+                                    <Button Grid.Column="5" Classes="toolbar" Command="{Binding RemoveCommand}" ToolTip.Tip="Remove">
+                                        <PathIcon Data="{StaticResource DeleteIcon}" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+            <Border DockPanel.Dock="Bottom" Classes="separator" />
+            <ScrollViewer DataContext="{Binding Speak}">
+                <StackPanel Spacing="12" Margin="20,16,20,20">
+                    <StackPanel Classes="setting">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0" Classes="header" Text="Text" VerticalAlignment="Center" />
+                            <ComboBox Name="PassageBox" Grid.Column="1" ItemsSource="{Binding Passages}" SelectedItem="{Binding Passage}"
+                                      PlaceholderText="Use a standard text" MinWidth="260" />
+                        </Grid>
+                        <TextBox Name="SpeechTextBox" Text="{Binding Text}" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="90" MaxHeight="240" />
+                    </StackPanel>
+                    <StackPanel Classes="setting" IsVisible="{Binding NeedsDescription}">
+                        <StackPanel Orientation="Horizontal" Spacing="16">
+                            <TextBlock Classes="header" Text="Description of the voice" VerticalAlignment="Center" />
+                            <!-- Not one group: with another item on the page, a group would change the choice of the item before it. -->
+                            <RadioButton Name="WriteButton" GroupName="Write" Content="Write it" IsChecked="{Binding !IsGuided}" />
+                            <RadioButton Name="GuideButton" GroupName="Guide" Content="Use the guide" IsChecked="{Binding IsGuided}" />
+                        </StackPanel>
+                        <TextBox Name="DescriptionBox" Text="{Binding Description}" TextWrapping="Wrap" PlaceholderText="A calm old man with a deep voice"
+                                 IsVisible="{Binding !IsGuided}" />
+                        <Panel IsVisible="{Binding IsGuided}">
+                            <views:VoiceGuideView DataContext="{Binding Guide}" />
+                        </Panel>
+                        <Button Name="EditGuidedButton" Content="Edit this text" Command="{Binding EditGuidedCommand}" IsVisible="{Binding IsGuided}" />
+                    </StackPanel>
+                    <StackPanel Classes="setting" IsVisible="{Binding NeedsSample}">
+                        <TextBlock Classes="header" Text="Voice sample" />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Button Name="SampleButton" Content="Choose a file" Command="{Binding ChooseSampleCommand}" />
+                            <TextBlock Text="{Binding SampleName}" ToolTip.Tip="{Binding SamplePath}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <TextBlock Classes="subtle" Text="5 to 30 seconds of one voice. Only use the voice of a person who agreed to it." TextWrapping="Wrap" />
+                        <TextBox Name="SampleTextBox" Text="{Binding SampleText}" TextWrapping="Wrap"
+                                 PlaceholderText="What the sample says. Without this, the server copies the sound of the voice, but not its style." />
+                    </StackPanel>
+                    <StackPanel Classes="setting" IsVisible="{Binding NeedsVoice}">
+                        <TextBlock Classes="header" Text="Voice" />
+                        <ComboBox Name="VoiceBox" ItemsSource="{Binding Voices}" SelectedItem="{Binding Voice}" MinWidth="240" IsVisible="{Binding HasVoices}" />
+                        <TextBox Name="VoiceNameBox" Text="{Binding Voice}" Width="240" HorizontalAlignment="Left" PlaceholderText="The name of a voice"
+                                 IsVisible="{Binding !HasVoices}" />
+                    </StackPanel>
+                    <StackPanel Classes="setting" IsVisible="{Binding HasStyle}">
+                        <TextBlock Classes="header" Text="How it speaks" />
+                        <TextBox Name="StyleBox" Text="{Binding Description}" TextWrapping="Wrap" PlaceholderText="Not necessary. For example: happy and fast" />
+                    </StackPanel>
+                    <StackPanel Classes="setting" IsVisible="{Binding HasLanguage}">
+                        <TextBlock Classes="header" Text="Language" />
+                        <ComboBox Name="LanguageBox" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinWidth="240" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Border>
+</UserControl>

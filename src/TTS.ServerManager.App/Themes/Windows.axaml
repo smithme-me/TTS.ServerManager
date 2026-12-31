@@ -1,0 +1,73 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- The main window draws its own icon and title, so the decorations draw none. -->
+            <ControlTheme x:Key="NoTitleDecorations" TargetType="WindowDrawnDecorations" BasedOn="{StaticResource {x:Type WindowDrawnDecorations}}">
+                <!-- Opacity, because the template sets IsVisible itself and a style cannot override it. -->
+                <Style Selector="^ /template/ :is(Control)#PART_TitleTextPanel">
+                    <Setter Property="Opacity" Value="0" />
+                </Style>
+            </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- The content extends into the title bar; WindowTheming draws the background, and Avalonia draws the caption buttons. -->
+    <Style Selector="Window.chrome">
+        <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+        <Setter Property="Icon" Value="avares://TTS.ServerManager/Assets/app-icon.ico" />
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="48" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource WindowFallbackBrush}" />
+    </Style>
+    <!-- Dialogs: the standard 32 px Windows dialog title bar, with the same backdrop as the main window. -->
+    <Style Selector="Window.chrome.childWindow">
+        <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="32" />
+    </Style>
+    <!-- No blur (transparency effects off): a background that follows a theme change, unlike the fallback brush. -->
+    <Style Selector="Window.chrome.solid">
+        <Setter Property="Background" Value="{DynamicResource WindowFallbackBrush}" />
+    </Style>
+
+    <Style Selector="Border.childTitleBar">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+
+    <!-- A title bar button beside the caption buttons that Avalonia draws: 45 x 30 px, and square. -->
+    <Style Selector="Button.caption">
+        <Setter Property="Width" Value="45" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="Button.caption > PathIcon">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="14" />
+    </Style>
+    <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource CaptionButtonBackground}" />
+    </Style>
+    <Style Selector="Button.caption:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource CaptionButtonBorderBrush}" />
+    </Style>
+    <Style Selector="Button.caption:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Opacity" Value="0.4" />
+    </Style>
+    <!-- Windows windows have no full-screen caption button. -->
+    <Style Selector="WindowDrawnDecorations /template/ Button#PART_FullScreenButton">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <!-- A dialog cannot minimize or maximize; Windows hides those buttons instead of showing them disabled. -->
+    <Style Selector="WindowDrawnDecorations /template/ Button#PART_MinimizeButton:disabled, WindowDrawnDecorations /template/ Button#PART_MaximizeButton:disabled">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <!-- The 32 px caption buttons sit at the top of the 48 px title bar, as in Windows Settings, not in its center. -->
+    <Style Selector="WindowDrawnDecorations /template/ Button#PART_MinimizeButton, WindowDrawnDecorations /template/ Button#PART_MaximizeButton, WindowDrawnDecorations /template/ Button#PART_CloseButton">
+        <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+</Styles>

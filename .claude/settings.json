@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-File", "${CLAUDE_PROJECT_DIR}/build/Check.ps1", "-SkipIfUnchanged", "-FailExitCode", "2"],
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

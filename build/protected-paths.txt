@@ -1,0 +1,16 @@
+# The files that decide what the checks are. build/Check.ps1 fails when one has an uncommitted change, except with
+# -AllowProtected, which only the maintainer uses. One path on each line; a folder ends with "/". AgentSetupTests reads it.
+.claude/settings.json
+.codex/hooks.json
+.editorconfig
+.gitattributes
+.gitignore
+AGENTS.md
+CLAUDE.md
+STYLEGUIDE.md
+Directory.Build.props
+Directory.Build.targets
+build/
+tests/Directory.Build.props
+tests/TTS.ServerManager.Architecture.Tests/
+tests/CodeRules.Tests/

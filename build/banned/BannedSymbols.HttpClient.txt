@@ -1,0 +1,5 @@
+// HTTP clients come from IHttpClientFactory.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+M:System.Net.Http.HttpClient.#ctor;Use IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler);Use IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler,System.Boolean);Use IHttpClientFactory

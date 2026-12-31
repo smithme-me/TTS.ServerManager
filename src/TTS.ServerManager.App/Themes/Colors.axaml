@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- The colors of Windows Settings. Views use them through DynamicResource, so that they follow a change of the theme. -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <!-- The window tint over the blur, and the solid background when there is no blur. -->
+            <SolidColorBrush x:Key="WindowFallbackBrush" Color="#F3F3F3" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#B3FFFFFF" />
+            <SolidColorBrush x:Key="ListCardBackgroundBrush" Color="#C8FBFBFB" />
+            <SolidColorBrush x:Key="CardStrokeBrush" Color="#0F000000" />
+            <SolidColorBrush x:Key="ChromeBorderBrush" Color="#1A000000" />
+            <SolidColorBrush x:Key="SubtleTextBrush" Color="#9E000000" />
+            <SolidColorBrush x:Key="WarningTextBrush" Color="#9D5D00" />
+            <SolidColorBrush x:Key="WarningBackgroundBrush" Color="#1FFF9800" />
+            <SolidColorBrush x:Key="ErrorTextBrush" Color="#C42B1C" />
+            <SolidColorBrush x:Key="SuccessTextBrush" Color="#0F7B0F" />
+            <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#0F000000" />
+            <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#F9F9F9" />
+            <SolidColorBrush x:Key="PopupStrokeBrush" Color="#33000000" />
+            <!-- Caption button hover and press: WinUI's SubtleFillColorSecondary and Tertiary, as Windows 11 uses. -->
+            <SolidColorBrush x:Key="CaptionButtonBackground" Color="#09000000" />
+            <SolidColorBrush x:Key="CaptionButtonBorderBrush" Color="#06000000" />
+            <SolidColorBrush x:Key="ScrollThumbBrush" Color="#72000000" />
+            <SolidColorBrush x:Key="ScrollThumbPointerOverBrush" Color="#9E000000" />
+            <SolidColorBrush x:Key="ScrollTrackBrush" Color="#E6F9F9F9" />
+            <!-- Accent text and icons: a darker shade on light, a lighter one on dark, as WinUI does. -->
+            <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource SystemAccentColorDark1}" />
+            <BoxShadows x:Key="PopupShadow">0 4 14 0 #33000000</BoxShadows>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="WindowFallbackBrush" Color="#202020" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#0DFFFFFF" />
+            <SolidColorBrush x:Key="ListCardBackgroundBrush" Color="#0DFFFFFF" />
+            <SolidColorBrush x:Key="CardStrokeBrush" Color="#19000000" />
+            <SolidColorBrush x:Key="ChromeBorderBrush" Color="#1FFFFFFF" />
+            <SolidColorBrush x:Key="SubtleTextBrush" Color="#C5FFFFFF" />
+            <SolidColorBrush x:Key="WarningTextBrush" Color="#FCE100" />
+            <SolidColorBrush x:Key="WarningBackgroundBrush" Color="#26FCE100" />
+            <SolidColorBrush x:Key="ErrorTextBrush" Color="#FF99A4" />
+            <SolidColorBrush x:Key="SuccessTextBrush" Color="#6CCB5F" />
+            <SolidColorBrush x:Key="BadgeBackgroundBrush" Color="#1AFFFFFF" />
+            <SolidColorBrush x:Key="PopupBackgroundBrush" Color="#2C2C2C" />
+            <SolidColorBrush x:Key="PopupStrokeBrush" Color="#33FFFFFF" />
+            <SolidColorBrush x:Key="CaptionButtonBackground" Color="#0FFFFFFF" />
+            <SolidColorBrush x:Key="CaptionButtonBorderBrush" Color="#0AFFFFFF" />
+            <SolidColorBrush x:Key="ScrollThumbBrush" Color="#8BFFFFFF" />
+            <SolidColorBrush x:Key="ScrollThumbPointerOverBrush" Color="#C5FFFFFF" />
+            <SolidColorBrush x:Key="ScrollTrackBrush" Color="#E62C2C2C" />
+            <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource SystemAccentColorLight2}" />
+            <BoxShadows x:Key="PopupShadow">0 4 14 0 #99000000</BoxShadows>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+    <!-- The color of the app icon. -->
+    <SolidColorBrush x:Key="LogoBrush" Color="#667D6B" />
+    <!-- The Windows 11 close button red (Avalonia's default is the Windows 10 red). -->
+    <SolidColorBrush x:Key="CaptionButtonCloseBackground" Color="#C42B1C" />
+    <SolidColorBrush x:Key="CaptionButtonCloseBorderBrush" Color="#C83C31" />
+    <!-- Used by the drawn window decorations; transparent lets the window tint show. -->
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="Transparent" />
+</ResourceDictionary>

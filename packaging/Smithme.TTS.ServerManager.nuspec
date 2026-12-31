@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Smithme.TTS.ServerManager</id>
+    <!-- The release workflow gives the version of the tag. -->
+    <version>0.0.0</version>
+    <authors>smithme-me</authors>
+    <description>The TTS Server Manager app and its command, which start and stop text-to-speech servers for other programs. The build copies them to the folder TTS.ServerManager of the output.</description>
+    <license type="expression">MIT</license>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/smithme-me/TTS.ServerManager</projectUrl>
+    <repository type="git" url="https://github.com/smithme-me/TTS.ServerManager" />
+    <tags>tts;speech;vllm;qwen3-tts;cli</tags>
+  </metadata>
+  <files>
+    <!-- A wildcard finds nothing with "/" on Windows, and gives no warning. -->
+    <file src="..\README.md" target="" />
+    <file src="build\Smithme.TTS.ServerManager.targets" target="build" />
+    <file src="buildTransitive\Smithme.TTS.ServerManager.targets" target="buildTransitive" />
+    <file src="..\artifacts\package\**\*" target="tools" />
+  </files>
+</package>

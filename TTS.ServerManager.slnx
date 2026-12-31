@@ -1,0 +1,72 @@
+<Solution>
+  <Folder Name="/build/">
+    <File Path="build/Check.ps1" />
+    <File Path="build/CodeRules.props" />
+    <File Path="build/Inspect-Code.ps1" />
+    <File Path="build/Layers.props" />
+    <File Path="build/Platform.targets" />
+    <File Path="build/protected-paths.txt" />
+    <File Path="build/SupportedOSPlatform.cs" />
+  </Folder>
+  <Folder Name="/build/banned/">
+    <File Path="build/banned/BannedSymbols.Blocking.txt" />
+    <File Path="build/banned/BannedSymbols.Console.txt" />
+    <File Path="build/banned/BannedSymbols.HttpClient.txt" />
+    <File Path="build/banned/BannedSymbols.LegacyNetwork.txt" />
+    <File Path="build/banned/BannedSymbols.Network.txt" />
+    <File Path="build/banned/BannedSymbols.NoReflection.txt" />
+    <File Path="build/banned/BannedSymbols.Os.txt" />
+    <File Path="build/banned/BannedSymbols.Process.txt" />
+    <File Path="build/banned/BannedSymbols.ProcessStart.txt" />
+    <File Path="build/banned/BannedSymbols.Reflection.txt" />
+    <File Path="build/banned/BannedSymbols.Settings.txt" />
+    <File Path="build/banned/BannedSymbols.Time.txt" />
+  </Folder>
+  <Folder Name="/build/rules/">
+    <File Path="build/rules/approved-log-names.txt" />
+    <File Path="build/rules/approved-references.txt" />
+    <File Path="build/rules/CodeRules.globalconfig" />
+    <File Path="build/rules/CodeRules.Tests.globalconfig" />
+    <File Path="build/rules/exceptions.txt" />
+    <File Path="build/rules/SonarLint.xml" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/add-a-feature.md" />
+    <File Path="docs/architecture.md" />
+    <File Path="docs/publish.md" />
+    <File Path="docs/testing.md" />
+    <File Path="docs/theming.md" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="AGENTS.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="README.md" />
+    <File Path="STYLEGUIDE.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TTS.ServerManager.App/TTS.ServerManager.App.csproj" />
+    <Project Path="src/TTS.ServerManager.CLI/TTS.ServerManager.CLI.csproj" />
+    <Project Path="src/TTS.ServerManager.Core/TTS.ServerManager.Core.csproj" />
+    <Project Path="src/TTS.ServerManager.Data/TTS.ServerManager.Data.csproj" />
+    <Project Path="src/TTS.ServerManager.Platform/TTS.ServerManager.Platform.csproj" />
+    <Project Path="src/TTS.ServerManager.Platform.Linux/TTS.ServerManager.Platform.Linux.csproj" />
+    <Project Path="src/TTS.ServerManager.Platform.Mac/TTS.ServerManager.Platform.Mac.csproj" />
+    <Project Path="src/TTS.ServerManager.Platform.Windows/TTS.ServerManager.Platform.Windows.csproj" />
+    <Project Path="src/TTS.ServerManager.ViewModels/TTS.ServerManager.ViewModels.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests/Directory.Build.props" />
+    <Project Path="tests/TTS.ServerManager.App.Tests/TTS.ServerManager.App.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Architecture.Tests/TTS.ServerManager.Architecture.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.CLI.Tests/TTS.ServerManager.CLI.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Core.Tests/TTS.ServerManager.Core.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Data.Tests/TTS.ServerManager.Data.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Platform.Linux.Tests/TTS.ServerManager.Platform.Linux.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Platform.Mac.Tests/TTS.ServerManager.Platform.Mac.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Platform.Tests/TTS.ServerManager.Platform.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.Platform.Windows.Tests/TTS.ServerManager.Platform.Windows.Tests.csproj" />
+    <Project Path="tests/TTS.ServerManager.ViewModels.Tests/TTS.ServerManager.ViewModels.Tests.csproj" />
+  </Folder>
+</Solution>

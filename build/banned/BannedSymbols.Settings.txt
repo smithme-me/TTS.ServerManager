@@ -1,0 +1,5 @@
+// Settings come through configuration, never from environment variables.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+M:System.Environment.GetEnvironmentVariable(System.String);Read settings through the configuration service
+M:System.Environment.GetEnvironmentVariable(System.String,System.EnvironmentVariableTarget);Read settings through the configuration service
+M:System.Environment.GetEnvironmentVariables;Read settings through the configuration service

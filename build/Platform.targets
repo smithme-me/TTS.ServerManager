@@ -1,0 +1,32 @@
+<Project>
+  <!--
+    Selects the one platform implementation an executable is built with: from the runtime identifier
+    (dotnet publish -r win-x64 / linux-x64 / osx-arm64) or explicitly (-p:AppPlatform=Windows|Linux|Mac).
+    Local builds default to the build machine's OS.
+  -->
+  <PropertyGroup>
+    <AppPlatform Condition="'$(AppPlatform)' == '' and $(RuntimeIdentifier.StartsWith('win'))">Windows</AppPlatform>
+    <AppPlatform Condition="'$(AppPlatform)' == '' and $(RuntimeIdentifier.StartsWith('linux'))">Linux</AppPlatform>
+    <AppPlatform Condition="'$(AppPlatform)' == '' and $(RuntimeIdentifier.StartsWith('osx'))">Mac</AppPlatform>
+    <AppPlatform Condition="'$(AppPlatform)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">Windows</AppPlatform>
+    <AppPlatform Condition="'$(AppPlatform)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">Mac</AppPlatform>
+    <AppPlatform Condition="'$(AppPlatform)' == ''">Linux</AppPlatform>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);APP_$(AppPlatform.ToUpperInvariant())</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Normalized: an unnormalized "build\..\src" path can make the IDE load a second copy of the project. -->
+    <ProjectReference Include="$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\src\TTS.ServerManager.Platform.$(AppPlatform)\TTS.ServerManager.Platform.$(AppPlatform).csproj'))" />
+
+    <!-- The executable is built for one OS, so the platform analyzer (CA1416) accepts calls into that OS's implementation. -->
+    <Compile Include="$(MSBuildThisFileDirectory)SupportedOSPlatform.cs" Link="SupportedOSPlatform.cs" />
+  </ItemGroup>
+
+  <Target Name="ValidateAppPlatform" BeforeTargets="ResolveProjectReferences">
+    <Error Condition="'$(AppPlatform)' != 'Windows' and '$(AppPlatform)' != 'Linux' and '$(AppPlatform)' != 'Mac'"
+           Text="AppPlatform must be Windows, Linux or Mac (was '$(AppPlatform)')." />
+  </Target>
+</Project>

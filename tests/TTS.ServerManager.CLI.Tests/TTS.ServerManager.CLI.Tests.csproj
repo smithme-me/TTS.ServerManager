@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\Data\*.cs" LinkBase="Shared\Data" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TTS.ServerManager.CLI\TTS.ServerManager.CLI.csproj" />
+  </ItemGroup>
+
+  <!-- The tool under test is built for one OS, so these tests are too. -->
+  <Import Project="..\..\build\Platform.targets" />
+
+</Project>

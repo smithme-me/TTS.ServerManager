@@ -1,0 +1,16 @@
+// OS checks and OS APIs belong in the platform implementations. Turn this set off in those projects only.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+M:System.OperatingSystem.IsWindows;Add a member to a platform interface instead of calling the OS here
+M:System.OperatingSystem.IsWindowsVersionAtLeast(System.Int32,System.Int32,System.Int32,System.Int32);Add a member to a platform interface instead of calling the OS here
+M:System.OperatingSystem.IsMacOS;Add a member to a platform interface instead of calling the OS here
+M:System.OperatingSystem.IsLinux;Add a member to a platform interface instead of calling the OS here
+M:System.OperatingSystem.IsFreeBSD;Add a member to a platform interface instead of calling the OS here
+M:System.OperatingSystem.IsOSPlatform(System.String);Add a member to a platform interface instead of calling the OS here
+T:System.Runtime.InteropServices.RuntimeInformation;Add a member to a platform interface instead of calling the OS here
+T:System.Runtime.InteropServices.OSPlatform;Add a member to a platform interface instead of calling the OS here
+P:System.Environment.OSVersion;Add a member to a platform interface instead of calling the OS here
+N:Microsoft.Win32;Add a member to a platform interface instead of calling the OS here
+T:System.Security.Cryptography.ProtectedData;Add a member to a platform interface instead of calling the OS here
+T:System.Runtime.InteropServices.Marshal;Add a member to a platform interface instead of calling the OS here
+T:System.Runtime.InteropServices.DllImportAttribute;Add a member to a platform interface instead of calling the OS here
+T:System.Runtime.InteropServices.LibraryImportAttribute;Add a member to a platform interface instead of calling the OS here

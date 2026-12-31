@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TTS.ServerManager.ViewModels"
+             x:Class="TTS.ServerManager.App.Views.SortHeader"
+             x:DataType="vm:SortColumnViewModel">
+    <Button Classes="columnHeader" Command="{Binding SortCommand}" ToolTip.Tip="{Binding Label, StringFormat='Sort by {0}'}">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="header" Text="{Binding Label}" VerticalAlignment="Center" />
+            <PathIcon Name="Ascending" Data="{StaticResource SortAscendingIcon}" IsVisible="{Binding IsAscending}" />
+            <PathIcon Name="Descending" Data="{StaticResource SortDescendingIcon}" IsVisible="{Binding IsDescending}" />
+        </StackPanel>
+    </Button>
+</UserControl>

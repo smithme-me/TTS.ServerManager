@@ -1,0 +1,40 @@
+<Project>
+  <!-- The strict build. Directory.Build.props imports this file last, so that these values win. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- IDE0005 (unused using) runs in the build only with a documentation file; missing XML docs stay allowed. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+  </PropertyGroup>
+
+  <!-- The rules that need types: their severities (rules/) and the banned APIs (RS0030, banned/). The rules that need only
+       the syntax are tests: tests/CodeRules.Tests. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" PrivateAssets="all" />
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)rules/CodeRules.globalconfig" />
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)rules/CodeRules.Tests.globalconfig" Condition="'$(IsTestProject)' == 'true'" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)rules/SonarLint.xml" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)banned/BannedSymbols.Time.txt" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)banned/BannedSymbols.Blocking.txt" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)banned/BannedSymbols.Reflection.txt" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)banned/BannedSymbols.LegacyNetwork.txt" />
+    <!-- A test gives an HttpClient its fake handler. -->
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)banned/BannedSymbols.HttpClient.txt" Condition="'$(IsTestProject)' != 'true'" />
+  </ItemGroup>
+
+  <!-- More sets for a project with logic only, in its .csproj:
+       <CodeRulesBannedSets>Console;Os;Process;Settings;NoReflection</CodeRulesBannedSets> -->
+  <ItemGroup>
+    <_CodeRulesBannedSet Include="$(CodeRulesBannedSets)" />
+    <AdditionalFiles Include="@(_CodeRulesBannedSet->'$(MSBuildThisFileDirectory)banned/BannedSymbols.%(Identity).txt')" />
+  </ItemGroup>
+</Project>

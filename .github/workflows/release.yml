@@ -1,0 +1,163 @@
+name: Release
+
+# A manual run makes and tests the package, but publishes nothing.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - id: read
+        run: |
+          version="0.0.0-test.$GITHUB_RUN_NUMBER"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then version="${GITHUB_REF_NAME#v}"; fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::The tag $GITHUB_REF_NAME is not a version, such as v1.2.3."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  check:
+    needs: version
+    uses: ./.github/workflows/check.yml
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest }
+          # The oldest image: a program needs the glibc of its build machine or a later one.
+          - { rid: linux-x64, os: ubuntu-22.04 }
+          - { rid: osx-arm64, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    env:
+      RID: ${{ matrix.rid }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+      - run: |
+          for project in App CLI; do
+            dotnet publish "src/TTS.ServerManager.$project" -r "$RID" -c Release -p:Version="$VERSION" -o "artifacts/publish/$RID"
+          done
+          find artifacts/publish -depth \( -name '*.pdb' -o -name '*.dbg' -o -name '*.dSYM' -o -name '*.xml' \) -exec rm -r {} +
+          pwsh packaging/New-Notices.ps1 -Runtime "$RID" -OutputFile "artifacts/publish/$RID/THIRD-PARTY-NOTICES.txt"
+          cp LICENSE "artifacts/publish/$RID/LICENSE.txt"
+          ls -l "artifacts/publish/$RID"
+          tar -czf "$RID.tar.gz" -C artifacts/publish "$RID"
+      # An artifact loses the execute permission, and a tar file keeps it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: programs-${{ matrix.rid }}
+          path: ${{ matrix.rid }}.tar.gz
+          if-no-files-found: error
+
+  package:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: programs-*
+          path: artifacts/downloads
+          merge-multiple: true
+      - run: |
+          mkdir -p artifacts/package artifacts/dist
+          for file in artifacts/downloads/*.tar.gz; do tar -xzf "$file" -C artifacts/package; done
+          dotnet pack packaging/Smithme.TTS.ServerManager.nuspec --version "$VERSION" -o artifacts/dist
+          (cd artifacts/package && zip -r "../dist/tts-server-manager-$VERSION-win-x64.zip" win-x64)
+          for rid in linux-x64 osx-arm64; do mv "artifacts/downloads/$rid.tar.gz" "artifacts/dist/tts-server-manager-$VERSION-$rid.tar.gz"; done
+          (cd artifacts/dist && sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: artifacts/dist/
+          if-no-files-found: error
+
+  smoke-test:
+    needs: [version, package]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - run: |
+          dotnet nuget add source "$PWD/dist" --name dist
+          dotnet new console -o consumer
+          dotnet add consumer package Smithme.TTS.ServerManager --version "$VERSION"
+          dotnet publish consumer -o out
+          ls -l out/TTS.ServerManager
+          test -x out/TTS.ServerManager/TTS.ServerManager
+          result=$(out/TTS.ServerManager/TTS.ServerManager.CLI list --json | tr -d '\r')
+          echo "$result"
+          test "$result" = '{"servers":[]}'
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+
+  nuget:
+    needs: [version, check, smoke-test]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: Smithme
+      - run: dotnet nuget push dist/*.nupkg --api-key "$API_KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+
+  github-release:
+    needs: nuget
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

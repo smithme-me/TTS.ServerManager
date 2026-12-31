@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TTS.ServerManager.ViewModels"
+        xmlns:views="using:TTS.ServerManager.App.Views"
+        x:Class="TTS.ServerManager.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="TTS Server Manager"
+        Width="1100" Height="720" MinWidth="640" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorationsTheme="{StaticResource NoTitleDecorations}"
+        Classes="chrome">
+    <Window.KeyBindings>
+        <KeyBinding Gesture="F5" Command="{Binding RefreshCommand}" />
+    </Window.KeyBindings>
+
+    <DockPanel>
+        <!-- The title bar: the caption buttons are in the right 139 px, after a gap of 2 px; the rest of it drags the window. -->
+        <Grid DockPanel.Dock="Top" Height="48" ColumnDefinitions="*,Auto,141">
+            <!-- Not hit test visible, so a drag on the title moves the window. -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" Margin="16,4,0,0" IsHitTestVisible="False">
+                <Path Data="{StaticResource LogoLines}" Stroke="{StaticResource LogoBrush}" StrokeThickness="1.7" StrokeJoin="Round" StrokeLineCap="Round"
+                      Stretch="Uniform" Width="20" Height="20" VerticalAlignment="Center" />
+                <TextBlock Text="TTS Server Manager" FontSize="12" VerticalAlignment="Center" />
+            </StackPanel>
+            <!-- Beside the caption buttons, in their size. -->
+            <Button Name="SettingsButton" Grid.Column="1" Classes="caption" Command="{Binding OpenSettingsCommand}" ToolTip.Tip="Settings">
+                <PathIcon Data="{StaticResource SettingsIcon}" />
+            </Button>
+        </Grid>
+
+        <TabControl Classes="pages" Padding="0" Margin="16,0,16,16" SelectedIndex="{Binding Servers.Page}">
+            <TabItem Header="Servers">
+                <views:ServersView DataContext="{Binding Servers}" Margin="0,6,0,0" />
+            </TabItem>
+            <TabItem Name="SpeakTab" Header="{Binding Servers.Speak.Title, FallbackValue=Use}"
+                     IsVisible="{Binding Servers.Speak, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <views:SpeakView DataContext="{Binding Servers}" Margin="0,6,0,0" />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

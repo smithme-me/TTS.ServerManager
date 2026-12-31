@@ -1,0 +1,3 @@
+# The code rules (MVxxxx, RAxxxx) that the maintainer turned off: the rule, the path, and "#" with the reason.
+# The path is a file, a folder that ends with "/", or * for all the code. A line that no finding needs fails the test.
+# Example: RA0004 src/App/RequestParser.cs # the JSON of a request has no fixed shape

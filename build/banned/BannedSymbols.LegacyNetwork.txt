@@ -1,0 +1,5 @@
+// Old network APIs.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+T:System.Net.WebClient;Use IHttpClientFactory
+T:System.Net.WebRequest;Use IHttpClientFactory
+T:System.Net.HttpWebRequest;Use IHttpClientFactory

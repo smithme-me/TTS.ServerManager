@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TTS.ServerManager.ViewModels"
+        x:Class="TTS.ServerManager.App.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="Settings"
+        Width="640" Height="480" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanMinimize="False" CanMaximize="False"
+        Classes="chrome childWindow">
+    <!-- A fixed size, so that the window does not jump between tabs of different heights. -->
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="childTitleBar" />
+        <Button DockPanel.Dock="Bottom" Classes="dialog" Content="Close" IsCancel="True" Click="OnClose" HorizontalAlignment="Right" Margin="16,12,16,16" />
+        <TabControl Name="SettingsTabs" Classes="pages side" TabStripPlacement="Left" Margin="16,8,16,0">
+            <TabItem Header="General">
+                <ScrollViewer Padding="0,0,12,0" Margin="16,0,0,0">
+                    <StackPanel Spacing="20" Margin="0,8">
+                        <StackPanel Classes="setting">
+                            <TextBlock Classes="header" Text="Tray" />
+                            <CheckBox Name="TrayBox" Content="Keep running when the window closes" IsChecked="{Binding RunsInTray}" />
+                            <TextBlock Classes="subtle" TextWrapping="Wrap"
+                                       Text="The tray icon opens the window again. To end the app, use Exit in the menu of the icon." />
+                        </StackPanel>
+
+                        <StackPanel Classes="setting">
+                            <TextBlock Classes="header" Text="Error log" />
+                            <Button Classes="dialog" Content="Open the log folder" Command="{Binding OpenLogsCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Appearance">
+                <ScrollViewer Padding="0,0,12,0" Margin="16,0,0,0">
+                    <StackPanel Spacing="20" Margin="0,8">
+                        <StackPanel Classes="setting">
+                            <TextBlock Classes="header" Text="Theme" />
+                            <ComboBox ItemsSource="{Binding Themes}" SelectedIndex="{Binding ThemeIndex}" MinWidth="160" />
+                        </StackPanel>
+
+                        <StackPanel Classes="setting">
+                            <TextBlock Classes="header" Text="Accent color" />
+                            <CheckBox Content="Use the system accent color" IsChecked="{Binding UseSystemAccent}" />
+                            <StackPanel Spacing="6" IsVisible="{Binding !UseSystemAccent}" Margin="0,4,0,0">
+                                <ItemsControl ItemsSource="{Binding AccentSwatches}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Button Classes="swatch" Background="{Binding Converter={StaticResource Brush}}" ToolTip.Tip="{Binding}"
+                                                    Command="{Binding $parent[ItemsControl].((vm:SettingsViewModel)DataContext).PickAccentCommand, FallbackValue={x:Null}}"
+                                                    CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <Border Grid.Column="0" Width="28" Height="28" CornerRadius="14" Background="{Binding AccentColor, Converter={StaticResource Brush}}" />
+                                    <TextBox Grid.Column="1" Text="{Binding AccentText}" PlaceholderText="#0078D4" MaxWidth="160" HorizontalAlignment="Left" />
+                                </Grid>
+                                <TextBlock Classes="warning" Text="{Binding AccentError}"
+                                           IsVisible="{Binding AccentError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Classes="setting">
+                            <TextBlock Classes="header" Text="Window transparency" ToolTip.Tip="Needs transparency effects on in the OS" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Slider Grid.Column="0" Minimum="0" Maximum="{x:Static vm:SettingsViewModel.MaxTransparency}" TickFrequency="5"
+                                        IsSnapToTickEnabled="True" Value="{Binding Transparency}" />
+                                <TextBlock Grid.Column="1" VerticalAlignment="Center" MinWidth="36" TextAlignment="Right"
+                                           Text="{Binding Transparency, StringFormat={}{0}%}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

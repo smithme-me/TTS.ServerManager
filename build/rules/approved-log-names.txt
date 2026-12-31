@@ -1,0 +1,2 @@
+# The names that a log message can hold (RA0008), one on each line. Approve a name only if its value can never be a
+# secret, personal data, or the text of a customer.

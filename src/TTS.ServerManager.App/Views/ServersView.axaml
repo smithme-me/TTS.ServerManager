@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+             xmlns:views="using:TTS.ServerManager.App.Views"
+             x:Class="TTS.ServerManager.App.Views.ServersView"
+             x:DataType="vm:ServersViewModel">
+    <Border Classes="listField">
+        <DockPanel>
+            <ProgressBar Name="LoadingBar" DockPanel.Dock="Top" IsIndeterminate="True" MinHeight="2" Height="2" IsVisible="{Binding IsBusy}" />
+            <SelectableTextBlock Name="ErrorText" DockPanel.Dock="Top" Classes="error" Text="{Binding Error}" Margin="16,10"
+                                 IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <Panel>
+                <StackPanel Name="EmptySection" IsVisible="{Binding IsEmpty}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Spacing="12" MaxWidth="460" Margin="24">
+                    <PathIcon Data="{StaticResource ServerIcon}" Width="40" Height="40" Foreground="{DynamicResource SubtleTextBrush}" />
+                    <TextBlock Classes="title" Text="No speech server yet" HorizontalAlignment="Center" />
+                    <TextBlock Classes="subtle" TextWrapping="Wrap" TextAlignment="Center"
+                               Text="Add a server that you already have, or set up a new one on this computer." />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,8,0,0">
+                        <Button Name="FirstCreateButton" Classes="primary dialog" Content="Create a new server" Command="{Binding CreateCommand}" />
+                        <Button Name="FirstAddButton" Classes="dialog" Content="Add an existing server" Command="{Binding AddCommand}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <DockPanel IsVisible="{Binding HasServers}">
+                    <Border DockPanel.Dock="Top" Classes="toolbarRow">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                <Button Classes="toolbar" Command="{Binding CreateCommand}" ToolTip.Tip="Create a new server">
+                                    <PathIcon Data="{StaticResource AddIcon}" />
+                                </Button>
+                                <Button Classes="toolbar" Command="{Binding AddCommand}" ToolTip.Tip="Add an existing server">
+                                    <PathIcon Data="{StaticResource LinkIcon}" />
+                                </Button>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                <Button Name="StartButton" Classes="toolbar" Command="{Binding StartCommand}" ToolTip.Tip="Start the server">
+                                    <PathIcon Data="{StaticResource PlayIcon}" />
+                                </Button>
+                                <Button Name="StopButton" Classes="toolbar" Command="{Binding StopCommand}" ToolTip.Tip="Stop the server">
+                                    <PathIcon Data="{StaticResource StopIcon}" />
+                                </Button>
+                                <Button Name="EditButton" Classes="toolbar" Command="{Binding EditCommand}" ToolTip.Tip="Change the server">
+                                    <PathIcon Data="{StaticResource EditIcon}" />
+                                </Button>
+                                <Button Name="InstallButton" Classes="toolbar" Command="{Binding InstallCommand}" ToolTip.Tip="Install vLLM-Omni">
+                                    <PathIcon Data="{StaticResource ExportIcon}" />
+                                </Button>
+                                <Button Classes="toolbar" Command="{Binding CopyAddressCommand}" ToolTip.Tip="Copy the address">
+                                    <PathIcon Data="{StaticResource CopyIcon}" />
+                                </Button>
+                                <Button Name="RemoveButton" Classes="toolbar" Command="{Binding RemoveCommand}" ToolTip.Tip="Remove the server from the list">
+                                    <PathIcon Data="{StaticResource DeleteIcon}" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border DockPanel.Dock="Top" Classes="tableHeader" Margin="8,6,8,0">
+                        <Grid Name="ServersHeader">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                                <ColumnDefinition Width="*" MinWidth="80" />
+                            </Grid.ColumnDefinitions>
+                            <views:SortHeader Grid.Column="0" DataContext="{Binding NameColumn}" />
+                            <views:SortHeader Grid.Column="1" DataContext="{Binding ModelColumn}" />
+                            <views:SortHeader Grid.Column="2" DataContext="{Binding AddressColumn}" />
+                            <views:SortHeader Grid.Column="3" DataContext="{Binding KindColumn}" />
+                            <views:SortHeader Grid.Column="4" DataContext="{Binding StateColumn}" />
+                            <GridSplitter Grid.Column="0" Classes="column" />
+                            <GridSplitter Grid.Column="1" Classes="column" />
+                            <GridSplitter Grid.Column="2" Classes="column" />
+                            <GridSplitter Grid.Column="3" Classes="column" />
+                        </Grid>
+                    </Border>
+                    <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" Background="Transparent" Margin="8,0,8,8">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ServerViewModel">
+                                <Grid views:TableColumns.Header="{Binding #ServersHeader}">
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Model}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Address}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{Binding Kind}" VerticalAlignment="Center" />
+                                        <TextBlock Classes="subtle" Text="{Binding Version}" VerticalAlignment="Center"
+                                                   IsVisible="{Binding Version, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                        <Border Classes="badge warning" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                            <TextBlock Text="{Binding Problem}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <DockPanel Grid.Column="4">
+                                        <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" MinWidth="40" Width="40" Margin="8,0"
+                                                     IsVisible="{Binding IsWorking}" />
+                                        <TextBlock Classes.running="{Binding IsRunning}" Text="{Binding State}" TextTrimming="CharacterEllipsis"
+                                                   VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Panel>
+        </DockPanel>
+    </Border>
+</UserControl>

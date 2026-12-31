@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TTS.ServerManager.App.Views.ConfirmWindow"
+        Width="440" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanMinimize="False" CanMaximize="False"
+        Classes="chrome childWindow">
+    <DockPanel>
+        <!-- Room for the title and the close button that the window decorations draw. -->
+        <Border DockPanel.Dock="Top" Classes="childTitleBar" />
+        <StackPanel Margin="20,8,20,20" Spacing="16">
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button x:Name="ConfirmButton" Classes="primary dialog" Click="OnConfirm" />
+                <Button Classes="dialog" Content="Cancel" IsCancel="True" Click="OnCancel" />
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>

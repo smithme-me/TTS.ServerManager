@@ -1,0 +1,4 @@
+// Only TTS.ServerManager.Data and its tests use the network (Directory.Build.props).
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+T:System.Net.Http.HttpClient;Only TTS.ServerManager.Data uses the network (STYLEGUIDE.md, Structure)
+N:System.Net.Sockets;Only TTS.ServerManager.Data uses the network (STYLEGUIDE.md, Structure)

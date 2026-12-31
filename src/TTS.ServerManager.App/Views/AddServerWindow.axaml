@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+        x:Class="TTS.ServerManager.App.Views.AddServerWindow"
+        x:DataType="vm:AddServerViewModel"
+        Title="Add an existing server"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanMinimize="False" CanMaximize="False"
+        Classes="chrome childWindow">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="childTitleBar" />
+        <StackPanel Margin="20,8,20,20" Spacing="16">
+            <StackPanel Classes="setting">
+                <TextBlock Classes="header" Text="Name" />
+                <TextBox Name="NameBox" Text="{Binding Name}" PlaceholderText="Qwen3-TTS" />
+                <TextBlock Classes="warning" Text="{Binding NameError}" IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+            <StackPanel Classes="setting">
+                <TextBlock Classes="header" Text="Address" />
+                <TextBox Name="AddressBox" Text="{Binding Address}" PlaceholderText="http://127.0.0.1:8880" />
+                <TextBlock Classes="warning" Text="{Binding AddressError}"
+                           IsVisible="{Binding AddressError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Name="ConfirmButton" Classes="primary dialog" Content="Add" IsDefault="True" Command="{Binding ConfirmCommand}" />
+                <Button Classes="dialog" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>

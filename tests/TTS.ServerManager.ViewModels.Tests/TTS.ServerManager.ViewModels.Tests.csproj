@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\Data\*.cs" LinkBase="Shared\Data" />
+    <Compile Include="..\Shared\ViewModels\*.cs" LinkBase="Shared\ViewModels" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TTS.ServerManager.ViewModels\TTS.ServerManager.ViewModels.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+# Every checkout gets CRLF, whatever core.autocrlf is on the machine, as .editorconfig and dotnet format require.
+* text=auto eol=crlf
+*.png binary
+*.ico binary

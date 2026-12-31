@@ -1,0 +1,3 @@
+// No console output: log through ILogger, or show it in the UI.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+T:System.Console;Log through ILogger

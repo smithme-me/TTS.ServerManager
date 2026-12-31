@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+        x:Class="TTS.ServerManager.App.Views.ServerSetupWindow"
+        x:DataType="vm:ServerSetupViewModel"
+        Title="{Binding Title}"
+        Width="500" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanMinimize="False" CanMaximize="False"
+        Classes="chrome childWindow">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="childTitleBar" />
+        <StackPanel Margin="20,8,20,20" Spacing="16">
+            <Grid ColumnDefinitions="*,120" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Classes="setting">
+                    <TextBlock Classes="header" Text="Name" />
+                    <TextBox Name="NameBox" Text="{Binding Name}" PlaceholderText="Qwen3-TTS" />
+                    <TextBlock Classes="warning" Text="{Binding NameError}"
+                               IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Classes="setting">
+                    <TextBlock Classes="header" Text="Port" />
+                    <TextBox Name="PortBox" Text="{Binding Port}" />
+                    <TextBlock Classes="warning" Text="{Binding PortError}"
+                               IsVisible="{Binding PortError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="*,120" ColumnSpacing="12">
+                <StackPanel Grid.Column="0" Classes="setting">
+                    <TextBlock Classes="header" Text="Model" />
+                    <ComboBox Name="ModelBox" ItemsSource="{Binding Models}" SelectedItem="{Binding Model}" HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SpeechModelViewModel">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Classes="subtle" Text="{Binding Model.Use}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Classes="setting">
+                    <TextBlock Classes="header" Text="Memory (%)" />
+                    <TextBox Name="MemoryBox" Text="{Binding Memory}"
+                             ToolTip.Tip="The part of the graphics memory that the server reserves. For 2 servers at a time, the sum can be at most 95." />
+                    <TextBlock Classes="warning" Text="{Binding MemoryError}" TextWrapping="Wrap"
+                               IsVisible="{Binding MemoryError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Grid>
+            <StackPanel Classes="setting">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Classes="header" Text="Run it in" VerticalAlignment="Center" />
+                    <Button Name="CheckButton" Grid.Column="1" Classes="toolbar small" Command="{Binding CheckCommand}" ToolTip.Tip="Check again">
+                        <PathIcon Data="{StaticResource RefreshIcon}" />
+                    </Button>
+                </Grid>
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding CheckCommand.IsRunning}" />
+                <ListBox Name="OptionList" ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" Background="Transparent">
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem" x:DataType="vm:InstallOptionViewModel">
+                            <Setter Property="IsEnabled" Value="{Binding IsReady}" />
+                        </Style>
+                    </ListBox.Styles>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:InstallOptionViewModel">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" />
+                                <TextBlock Classes="subtle" Text="{Binding Description}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Classes="warning" IsVisible="{Binding HasNoOptions}"
+                           Text="This computer cannot run a server, because the server needs an NVIDIA graphics card. Add an existing server instead." />
+            </StackPanel>
+            <TextBlock Classes="subtle" TextWrapping="Wrap"
+                       Text="All servers of one kind share one install of vLLM-Omni and its models. The first start of a model downloads it, up to 5 GB." />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Name="ConfirmButton" Classes="primary dialog" Content="{Binding ConfirmText}" IsDefault="True" Command="{Binding ConfirmCommand}" />
+                <Button Classes="dialog" Content="Cancel" IsCancel="True" Command="{Binding CancelCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</Window>

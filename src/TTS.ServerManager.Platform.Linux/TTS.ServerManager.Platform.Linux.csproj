@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TTS.ServerManager.Platform\TTS.ServerManager.Platform.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\Platform\*.cs" LinkBase="Shared" />
+    <Compile Include="..\Shared\Unix\*.cs" LinkBase="Shared" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TTS.ServerManager.Platform.Linux.Tests" />
+  </ItemGroup>
+
+</Project>

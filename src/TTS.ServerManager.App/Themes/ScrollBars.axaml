@@ -1,0 +1,154 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Scroll bars as in Windows 11: a thin rounded bar that widens, with a track and arrows, under the pointer. -->
+    <ControlTheme x:Key="OverlayScrollPageButton" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+    <ControlTheme x:Key="OverlayScrollLineButton" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource ScrollThumbBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent">
+                    <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource ScrollThumbPointerOverBrush}" />
+        </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="OverlayScrollThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource ScrollThumbBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource ScrollThumbPointerOverBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Background" Value="{DynamicResource ScrollThumbPointerOverBrush}" />
+        </Style>
+    </ControlTheme>
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Style Selector="^ /template/ Border#TrackBackground">
+            <Setter Property="Background" Value="{DynamicResource ScrollTrackBrush}" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="^ /template/ RepeatButton.line">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="^[IsExpanded=True] /template/ Border#TrackBackground">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="^[IsExpanded=True] /template/ RepeatButton.line">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="IsHitTestVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:vertical">
+            <Setter Property="Width" Value="12" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="TrackBackground" />
+                        <Grid RowDefinitions="12,*,12">
+                            <RepeatButton Name="PART_LineUpButton" Classes="line" Grid.Row="0" Theme="{StaticResource OverlayScrollLineButton}">
+                                <Path Data="M0,4 L3.5,0 L7,4 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+                            </RepeatButton>
+                            <Track Grid.Row="1" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                   Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+                                   Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True">
+                                <Track.DecreaseButton>
+                                    <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource OverlayScrollPageButton}" />
+                                </Track.DecreaseButton>
+                                <Track.IncreaseButton>
+                                    <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource OverlayScrollPageButton}" />
+                                </Track.IncreaseButton>
+                                <Thumb Theme="{StaticResource OverlayScrollThumb}" MinHeight="24" HorizontalAlignment="Center" />
+                            </Track>
+                            <RepeatButton Name="PART_LineDownButton" Classes="line" Grid.Row="2" Theme="{StaticResource OverlayScrollLineButton}">
+                                <Path Data="M0,0 L7,0 L3.5,4 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+                            </RepeatButton>
+                        </Grid>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="Width" Value="2" />
+                <Setter Property="CornerRadius" Value="1" />
+                <Setter Property="Transitions">
+                    <Transitions>
+                        <DoubleTransition Property="Width" Duration="0:0:0.1" />
+                    </Transitions>
+                </Setter>
+            </Style>
+            <Style Selector="^[IsExpanded=True] /template/ Thumb">
+                <Setter Property="Width" Value="6" />
+                <Setter Property="CornerRadius" Value="3" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:horizontal">
+            <Setter Property="Height" Value="12" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel>
+                        <Border Name="TrackBackground" />
+                        <Grid ColumnDefinitions="12,*,12">
+                            <RepeatButton Name="PART_LineUpButton" Classes="line" Grid.Column="0" Theme="{StaticResource OverlayScrollLineButton}">
+                                <Path Data="M4,0 L0,3.5 L4,7 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+                            </RepeatButton>
+                            <Track Grid.Column="1" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                                   Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}"
+                                   Orientation="{TemplateBinding Orientation}">
+                                <Track.DecreaseButton>
+                                    <RepeatButton Name="PART_PageUpButton" Theme="{StaticResource OverlayScrollPageButton}" />
+                                </Track.DecreaseButton>
+                                <Track.IncreaseButton>
+                                    <RepeatButton Name="PART_PageDownButton" Theme="{StaticResource OverlayScrollPageButton}" />
+                                </Track.IncreaseButton>
+                                <Thumb Theme="{StaticResource OverlayScrollThumb}" MinWidth="24" VerticalAlignment="Center" />
+                            </Track>
+                            <RepeatButton Name="PART_LineDownButton" Classes="line" Grid.Column="2" Theme="{StaticResource OverlayScrollLineButton}">
+                                <Path Data="M0,0 L4,3.5 L0,7 Z" Fill="{Binding $parent[RepeatButton].Foreground}" />
+                            </RepeatButton>
+                        </Grid>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="Height" Value="2" />
+                <Setter Property="CornerRadius" Value="1" />
+                <Setter Property="Transitions">
+                    <Transitions>
+                        <DoubleTransition Property="Height" Duration="0:0:0.1" />
+                    </Transitions>
+                </Setter>
+            </Style>
+            <Style Selector="^[IsExpanded=True] /template/ Thumb">
+                <Setter Property="Height" Value="6" />
+                <Setter Property="CornerRadius" Value="3" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

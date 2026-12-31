@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <!-- Avalonia.Headless.XUnit 12.1 is built against xunit.v3 3.x and fails test discovery on 4.x.
+         The mtp-v2 variant runs on Microsoft.Testing.Platform 2, like the other test projects and the coverage extension. -->
+    <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TTS.ServerManager.App\TTS.ServerManager.App.csproj" />
+    <ProjectReference Include="..\..\src\TTS.ServerManager.ViewModels\TTS.ServerManager.ViewModels.csproj" />
+  </ItemGroup>
+
+  <!-- The same fakes as the view model tests: the views run on real view models over data in memory. -->
+  <ItemGroup>
+    <Compile Include="..\Shared\Data\*.cs" LinkBase="Shared\Data" />
+    <Compile Include="..\Shared\ViewModels\*.cs" LinkBase="Shared\ViewModels" />
+  </ItemGroup>
+
+  <!-- The app under test is built for one OS, so these tests are too. -->
+  <Import Project="..\..\build\Platform.targets" />
+
+</Project>

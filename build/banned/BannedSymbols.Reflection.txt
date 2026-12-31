@@ -1,0 +1,20 @@
+// anti-slop no-reflect-apply and no-reflect-get: call members through their types, and parse data at the boundary.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+M:System.Reflection.MethodBase.Invoke(System.Object,System.Object[]);Call the member through its type
+M:System.Reflection.MethodBase.Invoke(System.Object,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo);Call the member through its type
+M:System.Reflection.ConstructorInfo.Invoke(System.Object[]);Call the constructor
+M:System.Reflection.ConstructorInfo.Invoke(System.Reflection.BindingFlags,System.Reflection.Binder,System.Object[],System.Globalization.CultureInfo);Call the constructor
+M:System.Reflection.PropertyInfo.GetValue(System.Object);Read the property through its type
+M:System.Reflection.PropertyInfo.GetValue(System.Object,System.Object[]);Read the property through its type
+M:System.Reflection.PropertyInfo.SetValue(System.Object,System.Object);Set the property through its type
+M:System.Reflection.PropertyInfo.SetValue(System.Object,System.Object,System.Object[]);Set the property through its type
+M:System.Reflection.FieldInfo.GetValue(System.Object);Read the field through its type
+M:System.Reflection.FieldInfo.SetValue(System.Object,System.Object);Set the field through its type
+M:System.Delegate.DynamicInvoke(System.Object[]);Call the delegate through its type
+T:System.Activator;Construct the type, or register it in the service collection
+M:System.Type.InvokeMember(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object,System.Object[]);Call the member through its type
+M:System.Type.InvokeMember(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object,System.Object[],System.Globalization.CultureInfo);Call the member through its type
+M:System.Type.InvokeMember(System.String,System.Reflection.BindingFlags,System.Reflection.Binder,System.Object,System.Object[],System.Reflection.ParameterModifier[],System.Globalization.CultureInfo,System.String[]);Call the member through its type
+T:System.Dynamic.ExpandoObject;Use a named type
+T:System.Dynamic.DynamicObject;Use a named type
+T:System.Runtime.CompilerServices.Unsafe;No unchecked reinterpretation of values

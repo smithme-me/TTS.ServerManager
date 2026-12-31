@@ -1,0 +1,41 @@
+<Project>
+  <!--
+    The only project references that the build allows (STYLEGUIDE.md, Structure): each layer references the layers
+    below it, never one beside or above it. ValidateLayers in Directory.Build.targets fails the build on any other
+    reference, and on a project that has no rule here.
+
+    A change here is an architecture decision: ask the maintainer first, and update docs/architecture.md.
+
+    PlatformTargets: the project imports build/Platform.targets, which adds the one platform implementation.
+  -->
+  <PropertyGroup>
+    <LayerPrefix>TTS.ServerManager.</LayerPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <LayerRule Include="TTS.ServerManager.Platform" References="" />
+    <LayerRule Include="TTS.ServerManager.Platform.Windows" References="TTS.ServerManager.Platform" />
+    <LayerRule Include="TTS.ServerManager.Platform.Mac" References="TTS.ServerManager.Platform" />
+    <LayerRule Include="TTS.ServerManager.Platform.Linux" References="TTS.ServerManager.Platform" />
+    <!-- The only project that reads and writes data outside the app: services, databases and files of the user. -->
+    <LayerRule Include="TTS.ServerManager.Data" References="TTS.ServerManager.Platform" />
+    <LayerRule Include="TTS.ServerManager.Core" References="TTS.ServerManager.Data" />
+    <LayerRule Include="TTS.ServerManager.ViewModels" References="TTS.ServerManager.Core" />
+    <!-- The command line tool. Like the app, it is built for one OS. -->
+    <LayerRule Include="TTS.ServerManager.CLI" References="TTS.ServerManager.Core" PlatformTargets="true" />
+    <LayerRule Include="TTS.ServerManager.App" References="TTS.ServerManager.ViewModels;TTS.ServerManager.Platform" PlatformTargets="true" />
+
+    <!-- They read the repository's files, so they reference nothing. -->
+    <LayerRule Include="TTS.ServerManager.Architecture.Tests" References="" />
+    <LayerRule Include="CodeRules.Tests" References="" />
+    <LayerRule Include="TTS.ServerManager.Data.Tests" References="TTS.ServerManager.Data" />
+    <LayerRule Include="TTS.ServerManager.Core.Tests" References="TTS.ServerManager.Core" />
+    <LayerRule Include="TTS.ServerManager.CLI.Tests" References="TTS.ServerManager.CLI" PlatformTargets="true" />
+    <LayerRule Include="TTS.ServerManager.ViewModels.Tests" References="TTS.ServerManager.ViewModels" />
+    <LayerRule Include="TTS.ServerManager.App.Tests" References="TTS.ServerManager.App;TTS.ServerManager.ViewModels" PlatformTargets="true" />
+    <LayerRule Include="TTS.ServerManager.Platform.Tests" References="TTS.ServerManager.Platform" />
+    <LayerRule Include="TTS.ServerManager.Platform.Windows.Tests" References="TTS.ServerManager.Platform.Windows" />
+    <LayerRule Include="TTS.ServerManager.Platform.Mac.Tests" References="TTS.ServerManager.Platform.Mac" />
+    <LayerRule Include="TTS.ServerManager.Platform.Linux.Tests" References="TTS.ServerManager.Platform.Linux" />
+  </ItemGroup>
+</Project>

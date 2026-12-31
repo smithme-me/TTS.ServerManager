@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+        x:Class="TTS.ServerManager.App.Views.InstallWindow"
+        x:DataType="vm:InstallViewModel"
+        Title="Install vLLM-Omni"
+        Width="640" Height="440" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" CanMinimize="False" CanMaximize="False"
+        Classes="chrome childWindow">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="childTitleBar" />
+        <Grid Margin="20,8,20,20" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+            <TextBlock Grid.Row="0" Text="{Binding Plan}" TextWrapping="Wrap" />
+            <ProgressBar Grid.Row="1" IsIndeterminate="True" IsVisible="{Binding InstallCommand.IsRunning}" />
+            <Border Grid.Row="2" Classes="listField">
+                <ScrollViewer Name="LogScroll" Margin="12,8">
+                    <SelectableTextBlock Name="LogText" Text="{Binding Log}" TextWrapping="Wrap" FontSize="12" />
+                </ScrollViewer>
+            </Border>
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Name="OutcomeText" Grid.Column="0" Text="{Binding Outcome}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <Button Name="InstallButton" Classes="primary dialog" Content="Install" IsVisible="{Binding !IsDone}"
+                            Command="{Binding InstallCommand}" />
+                    <Button Name="StopButton" Classes="dialog" Content="Stop" Command="{Binding InstallCancelCommand}"
+                            IsVisible="{Binding InstallCommand.IsRunning}" />
+                    <Button Name="CloseButton" Classes="dialog" Content="Close" IsCancel="True" Click="OnClose"
+                            IsVisible="{Binding !InstallCommand.IsRunning}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

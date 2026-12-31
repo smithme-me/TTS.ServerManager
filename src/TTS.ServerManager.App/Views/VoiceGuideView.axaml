@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:TTS.ServerManager.ViewModels.Servers"
+             xmlns:views="using:TTS.ServerManager.App.Views"
+             x:Class="TTS.ServerManager.App.Views.VoiceGuideView"
+             x:DataType="vm:VoiceGuideViewModel">
+    <StackPanel Spacing="8" Margin="0,4,0,0">
+        <Border Classes="popup" Padding="12,8">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Panel Grid.Column="0">
+                    <SelectableTextBlock Name="GuideText" Text="{Binding Text}" TextWrapping="Wrap" />
+                    <TextBlock Classes="subtle" Text="Your description appears here. The result is best with a gender, an age and 2 or more qualities."
+                               TextWrapping="Wrap" IsVisible="{Binding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                </Panel>
+                <Button Name="ResetGuideButton" Grid.Column="1" Content="Clear" Command="{Binding ResetCommand}" VerticalAlignment="Top" />
+            </Grid>
+        </Border>
+        <WrapPanel>
+            <StackPanel Classes="setting" Margin="0,0,12,8">
+                <TextBlock Classes="subtle" Text="Gender" />
+                <ComboBox Name="GenderBox" ItemsSource="{Binding Genders}" SelectedItem="{Binding Gender}" Width="160" />
+            </StackPanel>
+            <StackPanel Classes="setting" Margin="0,0,12,8">
+                <TextBlock Classes="subtle" Text="Age" />
+                <ComboBox Name="AgeBox" ItemsSource="{Binding Ages}" SelectedItem="{Binding Age}" Width="160" />
+            </StackPanel>
+            <StackPanel Classes="setting" Margin="0,0,12,8">
+                <TextBlock Classes="subtle" Text="Mood" />
+                <ComboBox Name="MoodBox" ItemsSource="{Binding Moods}" SelectedItem="{Binding Mood}" Width="160" />
+            </StackPanel>
+            <StackPanel Classes="setting" Margin="0,0,12,8">
+                <TextBlock Classes="subtle" Text="Use" />
+                <ComboBox Name="UseBox" ItemsSource="{Binding Uses}" SelectedItem="{Binding Use}" Width="160" />
+            </StackPanel>
+            <StackPanel Classes="setting" Margin="0,0,12,8">
+                <TextBlock Classes="subtle" Text="Accent" />
+                <TextBox Name="AccentBox" Text="{Binding Accent}" Width="160" MaxLength="60" PlaceholderText="Irish" />
+            </StackPanel>
+        </WrapPanel>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
+            <views:RadarChart x:Name="VoiceChart" Grid.Column="0" Width="370" Height="320" VerticalAlignment="Top" Facets="{Binding Facets}"
+                              ShapeBrush="{DynamicResource AccentTextBrush}" GridBrush="{DynamicResource PopupStrokeBrush}"
+                              TextBrush="{DynamicResource SubtleTextBrush}" AutomationProperties.Name="The voice as a shape" />
+            <ItemsControl Name="FacetSliders" Grid.Column="1" ItemsSource="{Binding Facets}" VerticalAlignment="Center" MaxWidth="560"
+                          HorizontalAlignment="Stretch">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VoiceFacetViewModel">
+                        <Grid ColumnDefinitions="84,60,*,72" ColumnSpacing="8" Height="34">
+                            <TextBlock Grid.Column="0" Text="{Binding Name}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Classes="subtle" Text="{Binding Low}" TextAlignment="Right" VerticalAlignment="Center" />
+                            <Slider Grid.Column="2" Minimum="0" Maximum="{x:Static vm:VoiceFacetViewModel.SliderEnd}" TickFrequency="1"
+                                    IsSnapToTickEnabled="True" LargeChange="1" SmallChange="1" Value="{Binding Level}" Margin="0,-10"
+                                    AutomationProperties.Name="{Binding Name}" ToolTip.Tip="{Binding Tip}" />
+                            <TextBlock Grid.Column="3" Classes="subtle" Text="{Binding High}" VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Grid>
+        <TextBlock Classes="subtle" Text="Drag a point of the chart, or use the sliders. A quality in the middle is not in the description." TextWrapping="Wrap" />
+        <TextBox Name="MoreBox" Text="{Binding More}" TextWrapping="Wrap" MaxLength="500"
+                 PlaceholderText="More details, as sentences. For example: The voice trembles at the end of a sentence." />
+    </StackPanel>
+</UserControl>

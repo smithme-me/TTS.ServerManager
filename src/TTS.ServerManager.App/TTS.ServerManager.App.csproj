@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- Layering: the views see only the projects listed below, so Core and Data are reached through the view models. -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <PublishAot>true</PublishAot>
+    <AssemblyName>TTS.ServerManager</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TTS.ServerManager.ViewModels\TTS.ServerManager.ViewModels.csproj" />
+    <!-- The OS contracts; the implementation comes from build/Platform.targets. -->
+    <ProjectReference Include="..\TTS.ServerManager.Platform\TTS.ServerManager.Platform.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TTS.ServerManager.App.Tests" />
+  </ItemGroup>
+
+  <Import Project="..\..\build\Platform.targets" />
+</Project>

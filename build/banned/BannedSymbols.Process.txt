@@ -1,0 +1,4 @@
+// Only the platform layer starts processes.
+// RS0030 fails the build on each API here. Format: <M:|T:|N:|P:>DocumentationCommentId;Message
+T:System.Diagnostics.Process;Add a member to a platform interface that starts the process
+T:System.Diagnostics.ProcessStartInfo;Add a member to a platform interface that starts the process

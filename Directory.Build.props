@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- The app publishes as native AOT, so every build flags code that needs reflection or runtime code generation. -->
+  <PropertyGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <!--
+    Architecture guard: banned APIs fail the build (RS0030). build/CodeRules.props gives every project the common sets of
+    build/banned/. Only a platform implementation uses the OS, and only the Data layer uses the network.
+  -->
+  <PropertyGroup>
+    <IsPlatformImplementation Condition="'$(MSBuildProjectName)' == 'TTS.ServerManager.Platform.Windows' or '$(MSBuildProjectName)' == 'TTS.ServerManager.Platform.Mac' or '$(MSBuildProjectName)' == 'TTS.ServerManager.Platform.Linux'">true</IsPlatformImplementation>
+    <IsNetworkLayer Condition="'$(MSBuildProjectName)' == 'TTS.ServerManager.Data' or '$(MSBuildProjectName)' == 'TTS.ServerManager.Data.Tests'">true</IsNetworkLayer>
+    <CodeRulesBannedSets>ProcessStart</CodeRulesBannedSets>
+    <!-- The command-line tool has no other way to answer. -->
+    <CodeRulesBannedSets Condition="'$(MSBuildProjectName)' != 'TTS.ServerManager.CLI'">$(CodeRulesBannedSets);Console</CodeRulesBannedSets>
+    <CodeRulesBannedSets Condition="'$(IsPlatformImplementation)' != 'true'">$(CodeRulesBannedSets);Os;Process;Settings</CodeRulesBannedSets>
+    <CodeRulesBannedSets Condition="'$(IsNetworkLayer)' != 'true'">$(CodeRulesBannedSets);Network</CodeRulesBannedSets>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)build/CodeRules.props" />
+</Project>

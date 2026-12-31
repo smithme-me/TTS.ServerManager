@@ -1,0 +1,25 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)build\Layers.props" />
+
+  <!-- Read at evaluation, before the SDK adds the transitive references: the rule is about the direct ones. -->
+  <ItemGroup>
+    <_LayerReference Include="@(ProjectReference->'%(Filename)')" />
+  </ItemGroup>
+
+  <!-- Architecture guard: fails the build on a project reference that build/Layers.props does not allow. -->
+  <Target Name="ValidateLayers" BeforeTargets="ResolveProjectReferences">
+    <ItemGroup>
+      <_LayerRule Include="@(LayerRule)" Condition="'%(Identity)' == '$(MSBuildProjectName)'" />
+      <_LayerAllowed Include="%(_LayerRule.References)" />
+      <_LayerAllowed Include="$(LayerPrefix)Platform.$(AppPlatform)" Condition="'%(_LayerRule.PlatformTargets)' == 'true'" />
+      <_LayerForbidden Include="@(_LayerReference)" Exclude="@(_LayerAllowed)" />
+    </ItemGroup>
+
+    <Error Condition="'@(_LayerRule)' == ''"
+           Text="$(MSBuildProjectName) has no layer rule in build/Layers.props. A new project is an architecture decision: ask the maintainer, then add its rule (STYLEGUIDE.md, Structure)." />
+    <Error Condition="'@(_LayerForbidden)' != ''"
+           Text="$(MSBuildProjectName) must not reference @(_LayerForbidden). Allowed: @(_LayerAllowed). References go down the layers, never across (STYLEGUIDE.md, Structure). Do not change build/Layers.props to pass the build: ask the maintainer." />
+    <Error Condition="'$(AppPlatform)' != '' and '@(_LayerRule->'%(PlatformTargets)')' != 'true'"
+           Text="$(MSBuildProjectName) must not import build/Platform.targets: only the executable and its tests pick a platform implementation (STYLEGUIDE.md, Structure)." />
+  </Target>
+</Project>
