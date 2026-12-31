@@ -29,3 +29,6 @@ jobs:
           dotnet-version: 10.0.x
       - run: ./build/Check.ps1 ${{ matrix.options }}
         shell: pwsh
+      # The report of Check.ps1 is short, and can hide why a test fails on only one OS.
+      - if: failure()
+        run: dotnet test --solution TTS.ServerManager.slnx --no-build --no-ansi --progress off
