@@ -114,7 +114,9 @@ jobs:
           name: dist
           path: dist
       - run: |
-          dotnet nuget add source "$PWD/dist" --name dist
+          dotnet new nugetconfig
+          # Relative: NuGet refuses the absolute path that Bash gives on Windows.
+          dotnet nuget add source dist --name dist --configfile nuget.config
           dotnet new console -o consumer
           dotnet add consumer package Smithme.TTS.ServerManager --version "$VERSION"
           dotnet publish consumer -o out
