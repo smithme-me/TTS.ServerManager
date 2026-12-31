@@ -35,6 +35,21 @@ public sealed class AppProcessTests
     }
 
     [Fact]
+    public async Task A_message_right_after_another_one_gets_its_answer()
+    {
+        using var end = CancellationTokenSource.CreateLinkedTokenSource(Token);
+        Task listen = _app.ListenAsync(_ => AppReply.Done, end.Token);
+
+        for (int i = 0; i < 100; i++)
+        {
+            Assert.Equal(AppReply.Done, await _app.SendAsync(AppMessage.Ping, Token));
+        }
+
+        await end.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => listen);
+    }
+
+    [Fact]
     public async Task Apps_with_other_data_do_not_hear_the_message()
     {
         using var end = CancellationTokenSource.CreateLinkedTokenSource(Token);

@@ -48,14 +48,16 @@ public sealed class AppProcess(string dataDirectory, Func<bool> start) : IAppPro
 
     public async Task ListenAsync(Func<AppMessage, AppReply> answer, CancellationToken cancellationToken)
     {
+        // One pipe for all messages: on Linux and macOS, a new one for each would drop a message that comes before the old one closes.
+        await using var pipe = new NamedPipeServerStream(
+            _pipe, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances, PipeTransmissionMode.Byte, Options);
+
         bool isEnd = false;
         while (!isEnd)
         {
-            await using var pipe = new NamedPipeServerStream(
-                _pipe, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances, PipeTransmissionMode.Byte, Options);
-
             await pipe.WaitForConnectionAsync(cancellationToken);
             isEnd = await AnswerAsync(pipe, answer, cancellationToken);
+            pipe.Disconnect();
         }
     }
 
