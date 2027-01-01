@@ -80,6 +80,21 @@ and add their servers with "Add an existing server". To uninstall, delete `~/qwe
 
 .NET 10, Avalonia, native AOT. Windows, macOS and Linux.
 
+## Requirements
+
+| Tool | Needed for |
+|---|---|
+| [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), 10.0.405 or a later 10.0.4xx (`global.json`) | The build, the tests and the publish |
+| [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell) (`pwsh`) | `build/Check.ps1`. The Windows PowerShell 5.1 of Windows cannot run it |
+| [Git](https://git-scm.com) | `build/Check.ps1`, which reads the list of files from Git |
+| The linker of the OS, as below | The [publish](docs/publish.md) only, for native AOT |
+
+- **Windows:** Visual Studio 2022 or later, or its Build Tools, with the workload "Desktop development with C++"
+- **Linux:** `clang` and the zlib headers, such as `sudo apt-get install clang zlib1g-dev` on Ubuntu
+- **macOS:** the Xcode Command Line Tools: `xcode-select --install`
+
+NuGet gets all other dependencies during the build.
+
 ## Build and run
 
 ```
