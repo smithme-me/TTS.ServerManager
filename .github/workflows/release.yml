@@ -1,10 +1,16 @@
 name: Release
 
-# A manual run makes and tests the package, but publishes nothing.
+# The version comes from src/Directory.Build.props. Without `publish`, a run makes and tests the package only.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to NuGet and GitHub, and make the tag
+        type: boolean
+        default: false
+
+# 2 runs at the same time could both find that the tag does not exist.
+concurrency: release
 
 permissions:
   contents: read
@@ -19,15 +25,31 @@ jobs:
     outputs:
       version: ${{ steps.read.outputs.version }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
       - id: read
         run: |
-          version="0.0.0-test.$GITHUB_RUN_NUMBER"
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then version="${GITHUB_REF_NAME#v}"; fi
+          version=$(dotnet msbuild src/TTS.ServerManager.App -getProperty:Version)
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::The tag $GITHUB_REF_NAME is not a version, such as v1.2.3."
+            echo "::error::'$version' is not a version, such as 1.2.3. Correct src/Directory.Build.props."
             exit 1
           fi
+          if [[ "$PUBLISH" == true && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::A release comes from main only, and this run is for $GITHUB_REF."
+            exit 1
+          fi
+          tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          if [[ "$PUBLISH" == true && -n "$tag" ]]; then
+            echo "::error::The tag v$version exists already. Change the version in src/Directory.Build.props."
+            exit 1
+          fi
+          # Its own version, or the smoke test could get the published package from nuget.org.
+          if [[ "$PUBLISH" != true ]]; then version="$version-test.$GITHUB_RUN_NUMBER"; fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
+        env:
+          PUBLISH: ${{ inputs.publish }}
 
   check:
     needs: version
@@ -128,10 +150,12 @@ jobs:
         env:
           VERSION: ${{ needs.version.outputs.version }}
 
+  # The environment waits for the approval of the maintainer. The policy on nuget.org must name it too.
   nuget:
     needs: [version, check, smoke-test]
-    if: github.event_name == 'push'
+    if: inputs.publish
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       id-token: write
     steps:
@@ -151,15 +175,21 @@ jobs:
           API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
 
   github-release:
-    needs: nuget
+    needs: [version, nuget]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
+      - run: gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}

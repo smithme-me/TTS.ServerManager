@@ -13,12 +13,16 @@ The command is one `.exe`, in the same folder of its project. Put both in one fo
 
 ## Release
 
-1. Start the `Release` workflow manually on GitHub. It runs the checks, publishes for each OS, and uses the package in a new
-   project. It publishes nothing.
-2. Push a tag with the version, such as `v0.1.0`. The workflow then does the same, and publishes to nuget.org and GitHub. A version
-   on nuget.org is permanent.
+1. Change `Version` in `src/Directory.Build.props`. It is the only place: the programs, the package and the tag get it from there.
+2. Push the change to `main`.
+3. On GitHub, open **Actions**, **Release**, and press **Run workflow** with **publish** selected.
+4. Approve the run in the environment `release`, after its tests pass.
 
-The version is only in the tag. `packaging/` has the package, and `global.json` has the SDK for every machine: a new SDK can have
+The workflow runs the checks, publishes for each OS, and uses the package in a new project. After the approval it publishes to
+nuget.org, and makes the tag, such as `v1.2.3`, and the GitHub release. A version on nuget.org is permanent. If only the last job
+fails, use **Re-run failed jobs**. Without **publish**, the run only makes and tests the package.
+
+`packaging/` has the package, and `global.json` has the SDK for every machine: a new SDK can have
 new warnings, which fail the build.
 
 ## Rules

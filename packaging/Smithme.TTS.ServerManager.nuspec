@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>Smithme.TTS.ServerManager</id>
-    <!-- The release workflow gives the version of the tag. -->
+    <!-- The release workflow gives the version of src/Directory.Build.props. -->
     <version>0.0.0</version>
     <authors>smithme-me</authors>
     <description>The TTS Server Manager app and its command, which start and stop text-to-speech servers for other programs. The build copies them to the folder TTS.ServerManager of the output.</description>
