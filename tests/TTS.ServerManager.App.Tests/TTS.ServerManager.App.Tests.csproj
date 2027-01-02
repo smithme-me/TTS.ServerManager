@@ -4,7 +4,7 @@
     <!-- Avalonia.Headless.XUnit 12.1 is built against xunit.v3 3.x and fails test discovery on 4.x.
          The mtp-v2 variant runs on Microsoft.Testing.Platform 2, like the other test projects and the coverage extension. -->
     <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
-    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.2.2" />
   </ItemGroup>
 
   <ItemGroup>

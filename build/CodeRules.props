@@ -19,7 +19,7 @@
        the syntax are tests: tests/CodeRules.Tests. -->
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768" PrivateAssets="all" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
     <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)rules/CodeRules.globalconfig" />
     <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)rules/CodeRules.Tests.globalconfig" Condition="'$(IsTestProject)' == 'true'" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)rules/SonarLint.xml" />
