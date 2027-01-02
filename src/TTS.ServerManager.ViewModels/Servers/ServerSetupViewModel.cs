@@ -75,7 +75,7 @@ public sealed partial class ServerSetupViewModel : ObservableObject
     internal ManagedServer? Result { get; private set; }
 
     /// <summary>What the last check found.</summary>
-    internal IReadOnlyList<InstallOption> Found => [.. (Options ?? []).Select(o => o.Option)];
+    internal IReadOnlyList<InstallOption> Found { get; private set; } = [];
 
     /// <summary>
     /// The user can start Docker and check again. The choice stays if it is still possible; the first choice is a method that
@@ -85,8 +85,8 @@ public sealed partial class ServerSetupViewModel : ObservableObject
     private async Task CheckAsync()
     {
         InstallMethod? before = Selected?.Option.Method ?? _old?.Install;
-        IReadOnlyList<InstallOption> found = await _hosts.CheckAsync(CancellationToken.None);
-        InstallOptionViewModel[] options = [.. found.Select(o => new InstallOptionViewModel(o))];
+        Found = await _hosts.CheckAsync(CancellationToken.None);
+        InstallOptionViewModel[] options = [.. Found.Select(o => new InstallOptionViewModel(o))];
         Options = options;
         InstallOptionViewModel[] ready = [.. options.Where(o => o.IsReady)];
         Selected = ready.FirstOrDefault(o => o.Option.Method == before)

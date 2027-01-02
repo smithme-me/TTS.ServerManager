@@ -16,6 +16,15 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # These have the major version of .NET, and the programs target .NET 10.
+    ignore:
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # Avalonia.Headless.XUnit does not support xUnit 4 (docs/testing.md).
+      - dependency-name: "xunit.v3.mtp-v2"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
